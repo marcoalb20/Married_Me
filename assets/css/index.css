@@ -1,0 +1,195 @@
+@font-face {
+  font-family: "snoopy_font";
+  src: url(../fonts/snoopy_reg-webfont.ttf);
+}
+
+:root {
+  --body-color: rgb(183, 228, 249);
+  --phone-position-z: 10;
+  --reset-position-z: 11;
+  --black-color: hsl(0, 0%, 0%);
+  --white-color: hsl(0, 0%, 96%);
+  --yelllow-color: rgb(254, 224, 2);
+  --btn-color: rgb(149, 72, 0);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: snoopy_font;
+}
+
+body {
+  background-color: var(--body-color);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+  color: var(--black-color);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wallpaper {
+  height: 100vh;
+  width: auto;
+  background-image: url(../images/wallpaper.jpg);
+  background-size: cover;
+}
+
+.phone_container {
+  top: 0;
+  position: absolute;
+  z-index: var(--phone-position-z);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone_body {
+  background-color: var(--yelllow-color);
+  width: 80%;
+  max-width: 500px;
+  height: 80vh;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 0.5rem var(--white-color) solid;
+}
+
+.p_body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  height: 20%;
+}
+
+.phone_title {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.phone_content {
+  background-color: var(--white-color);
+  display: flex;
+  flex-direction: column;
+  height: 80%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone_qs {
+  font-size: xx-large;
+  text-align: center;
+  font-weight: bold;
+  padding: 20px;
+}
+
+.phone_img {
+  width: 70%;
+  max-width: 250px;
+}
+
+.phone_btns {
+  background-color: var(--yelllow-color);
+  height: 100%;
+  max-height: 150px;
+  min-height: 130px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 2rem;
+}
+
+.phone_btns button {
+  width: 35%;
+  height: 40%;
+  border-radius: 1rem;
+  font-size: large;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes button-animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.phone_btnYes {
+  background-color: var(--btn-color);
+  color: var(--white-color);
+  border: none;
+  text-decoration: underline transparent;
+  transition: text-decoration 0.4s, animation 0.4s;
+}
+
+.phone_btnYes:hover {
+  text-decoration: underline;
+  animation: button-animation 1s infinite;
+}
+
+.phone_btnNo {
+  border: 3px solid var(--btn-color);
+  background-color: var(--white-color);
+  position: relative;
+  transition: top 0.4s, left 0.4s;
+  top: 0;
+  left: 0;
+  color: var(--btn-color);
+}
+
+.reset_container {
+  position: absolute;
+  z-index: var(--reset-position-z);
+  height: 100%;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: start;
+  justify-content: end;
+}
+
+.reset {
+  position: relative;
+  margin: 20px;
+  height: auto;
+  width: 60px;
+  transition: top 0.4s;
+  top: -100%;
+  cursor: pointer;
+  border-radius: 100%;
+  box-shadow: 0px 0px 5px 0.5px var(--btn-color);
+}
+
+.reset:hover {
+  animation: reset-animation 1s;
+}
+
+@keyframes reset-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
